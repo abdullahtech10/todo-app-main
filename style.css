@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* light */
+    --Gray-50-l: hsl(0, 0%, 98%);
+    --Purple-300-l: hsl(234, 39%, 85%);
+    --Gray-300-l: hsl(233, 11%, 84%);
+    --Gray-600-l: hsl(236, 9%, 61%);
+    --Navy-850-l: hsl(235, 19%, 35%);
+    --Blue-500: hsl(220, 98%, 61%);
+
+    /* dark */
+    --Navy-950: hsl(235, 21%, 11%);
+    --Navy-900: hsl(235, 24%, 19%);
+    --Purple-300: hsl(234, 39%, 85%);
+    --Purple-100-hover: hsl(236, 33%, 92%);
+    --Purple-600: hsl(235, 16%, 43%);
+    --Purple-700: hsl(233, 14%, 35%);
+    --Purple-800: hsl(237, 14%, 26%);
+    --Gray-600: hsl(236, 9%, 61%);
+}
+
+body {
+    font-family: "Josefin Sans", sans-serif;
+}
+
+/* lightmode */
+
+.lightmode .sun{
+    display: none;
+    cursor: pointer;
+}
+
+.lightmode .moon{
+    display: block;
+    cursor: pointer;
+}
+
+.lightmode .bg-image{
+    background-image: url('images/bg-desktop-light.jpg');
+}
+
+.lightmode .input-con{
+    background: var(--Gray-50-l);
+}
+
+.lightmode .todo-list-con{
+    /* background: var(--purple-300-l); */
+    background: var(--Gray-50-l);
+}
+
+.lightmode #todo{
+    color: var(--Navy-900);
+}
+
+.lightmode .todo{
+    background: var(--purple-300-l);
+    border-radius: 5px;
+    box-shadow: 2px 2px 2px 2px silver;
+}
+
+.lightmode .item{
+    border: 1px solid var(--Purple-300-l);
+}
+
+.lightmode .item-con p{
+    color: var(--Navy-850-l);
+    font-weight: 600;
+}
+
+.lightmode .item.completed p{
+    color: var(--Gray-300-l);
+}
+
+
+
+.bg-image{
+    background-image: url('/images/bg-desktop-dark.jpg');
+    min-height: 30vh;
+}
+
+.moon{
+    display: none;
+    cursor: pointer;
+}
+
+.sun{
+    cursor: pointer;
+}
+
+section{
+    width: 450px;
+    margin:  0 auto;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    
+}
+
+
+.theme-con{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.theme-con h1{
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--Gray-50-l);
+    letter-spacing: 12px;
+}
+
+.input-con{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: var(--Navy-900);
+}
+
+.check-circle{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--Purple-600);
+
+}
+
+.check-circle.completed{
+    background: linear-gradient(to bottom right, #57ddff, #c058f3);
+}
+
+.item.completed{
+    text-decoration: line-through;
+    /* color: ; */
+}
+
+.item.completed p{
+    color: hsl(235, 16%, 43%,.8);
+}
+
+
+.check-circle.completed::after{
+    content: url('/images/icon-check.svg');
+}
+
+.error{
+    border: 2px solid red;
+}
+
+
+#todo{
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: var(--Gray-50-l);
+    outline: none;
+}
+
+.todo-list-con{
+    min-height: 70vh;
+    background: var(--Navy-950);
+    color: var(--Gray-600);
+    position: relative;
+    /* top: -70px; */
+    
+}
+
+.item{
+    display: flex;
+    padding: 1rem 10px;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    /* border-bottom: 1px solid var(--Gray-600); */
+    border-bottom: 1px solid var(--Purple-600);
+
+}
+
+.item button{
+    background: transparent;
+    cursor: pointer;
+}
+
+.filter-con{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 10px;
+}
+
+.filter{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.filter-con p{
+    cursor: pointer;
+}
+
+.item-con p{
+    color: var(--Gray-300);
+}
+
+.active{
+    color:var(--Blue-500);
+}
+
+.cross{
+    display: none;
+}
+
+
+.item-con{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item:hover .cross{
+    display: block;
+}
+
+.todo{
+    background: var(--Navy-900);
+    padding-top: 0;
+    padding-bottom: 0;
+    border-radius: 5px;
+    display: none;
+}
+
+.drag-con p{
+    text-align: center;
+    padding-top: 2rem;
+    display: none;
+}
+
+.item.dragging {
+  opacity: 0.5;
+  background: var(--Purple-100-hover);
+}
+
+
+.attribution {
+    font-size: 11px;
+    text-align: center;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
+
+@media (max-width:760px) {
+    .bg-image{
+        padding: 1rem;
+    }
+
+    section{
+        width: 100%;
+        /* padding: 1rem; */
+    }
+
+    .todo-list-con{
+        padding: 1rem;
+        min-height: 90vh;
+    }
+
+}
